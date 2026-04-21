@@ -1,0 +1,10 @@
+build/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.dis
+*.o
+
+# local tooling - never tracked
+build_pemsy_history.sh
