@@ -17,4 +17,11 @@ void led_off(void);
 // ---- Milestone 4.5: Blinkbake ----
 void led_toggle(uint8_t ledPin);
 
+// ---- Extra / play helpers ----
+void led_all_green(void);
+void led_all_red(void);
+void led_all_on(void);
+void led_all_off(void);
+void led_blink(uint led_pin, int duration_ms);
+
 #endif

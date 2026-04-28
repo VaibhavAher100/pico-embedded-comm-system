@@ -48,3 +48,32 @@ void led_toggle(uint8_t ledPin) {
     }
     sleep_ms(1000);
 }
+
+// ---- Extra play helpers (post sign-off experimentation) ----
+
+void led_all_green(void) {
+    led_green(LED1);
+    led_green(LED2);
+    led_green(LED3);
+}
+
+void led_all_red(void) {
+    led_red(LED1);
+    led_red(LED2);
+    led_red(LED3);
+}
+
+void led_all_on(void) {
+    led_all_green();
+}
+
+void led_all_off(void) {
+    led_off();
+}
+
+void led_blink(uint led_pin, int duration_ms) {
+    led_green(led_pin);
+    sleep_ms(duration_ms);
+    led_off();
+    sleep_ms(200);
+}
