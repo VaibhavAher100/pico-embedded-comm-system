@@ -7,6 +7,7 @@ int main() {
     led_init();
     led_red(LED1);
 
-    while (true);
-    led_toggle(LED1);   // never reached
+    while (true) {
+        led_toggle(LED1);
+    }
 }
