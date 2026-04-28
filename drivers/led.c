@@ -31,8 +31,7 @@ void led_red(uint led_pin) {
 }
 
 // Input mode (high impedance) -> both LEDs off on all outputs
-// NOTE: declared with a pin parameter but called with none - fixed shortly after
-void led_off(uint led_pin) {
+void led_off(void) {
     gpio_set_dir(LED1, GPIO_IN);
     gpio_set_dir(LED2, GPIO_IN);
     gpio_set_dir(LED3, GPIO_IN);

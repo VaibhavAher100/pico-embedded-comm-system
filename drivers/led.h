@@ -12,6 +12,6 @@
 void led_init(void);
 void led_green(uint led_pin);
 void led_red(uint led_pin);
-void led_off(uint led_pin);
+void led_off(void);
 
 #endif
