@@ -1,17 +1,16 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
-
-#define LED_PIN 25
+#include "led.h"
 
 int main() {
     stdio_init_all();
-    gpio_init(LED_PIN);
-    gpio_set_dir(LED_PIN, GPIO_OUT);
+    led_init();
 
-    while (true) {
-        gpio_put(LED_PIN, 1);
-        sleep_ms(500);
-        gpio_put(LED_PIN, 0);
-        sleep_ms(500);
-    }
+    // 4.4: cycle green then red on each output
+    led_green(LED1); sleep_ms(1000); led_red(LED1); sleep_ms(1000);
+    led_green(LED2); sleep_ms(1000); led_red(LED2); sleep_ms(1000);
+    led_green(LED3); sleep_ms(1000); led_red(LED3); sleep_ms(1000);
+    led_off();
+
+    while (true);
 }
