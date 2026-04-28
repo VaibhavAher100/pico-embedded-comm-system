@@ -5,6 +5,7 @@ pico_sdk_init()
 
 add_executable(pemsy
     app/main.c
+    drivers/led.c
 )
 target_include_directories(pemsy PRIVATE app drivers)
 pico_add_extra_outputs(pemsy)
