@@ -1,4 +1,5 @@
 #include "lcd.h"
+#include <stdio.h>
 #include "hardware/gpio.h"
 
 // ---- Milestone 6.5: LCD module (HD44780, 4-bit) ----
