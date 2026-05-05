@@ -77,3 +77,17 @@ void led_blink(uint led_pin, int duration_ms) {
     led_off();
     sleep_ms(200);
 }
+
+// ---- Milestone 5.2: Debugging ----
+// Display numbers 0-7 in binary. bit0 = LED1, bit1 = LED2, bit2 = LED3.
+void led_debugging_green(uint8_t error_code) {
+    if (error_code & 0x01) led_green(LED1); else led_red(LED1);
+    if (error_code & 0x02) led_green(LED2); else led_red(LED2);
+    if (error_code & 0x04) led_green(LED3); else led_red(LED3);
+}
+
+void led_debugging_red(uint8_t error_code) {
+    if (error_code & 0x01) led_red(LED1); else led_green(LED1);
+    if (error_code & 0x02) led_red(LED2); else led_green(LED2);
+    if (error_code & 0x04) led_red(LED3); else led_green(LED3);
+}

@@ -24,4 +24,8 @@ void led_all_on(void);
 void led_all_off(void);
 void led_blink(uint led_pin, int duration_ms);
 
+// ---- Milestone 5.2: Debugging ----
+void led_debugging_green(uint8_t error_code);
+void led_debugging_red(uint8_t error_code);
+
 #endif

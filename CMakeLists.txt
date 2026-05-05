@@ -8,5 +8,6 @@ add_executable(pemsy
     drivers/led.c
 )
 target_include_directories(pemsy PRIVATE app drivers)
+pico_enable_stdio_usb(pemsy 1)
 pico_add_extra_outputs(pemsy)
 target_link_libraries(pemsy pico_stdlib)
