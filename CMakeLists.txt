@@ -6,8 +6,9 @@ pico_sdk_init()
 add_executable(pemsy
     app/main.c
     drivers/led.c
+    drivers/lcd.c
 )
 target_include_directories(pemsy PRIVATE app drivers)
 pico_enable_stdio_usb(pemsy 1)
 pico_add_extra_outputs(pemsy)
-target_link_libraries(pemsy pico_stdlib)
+target_link_libraries(pemsy pico_stdlib hardware_pwm)
