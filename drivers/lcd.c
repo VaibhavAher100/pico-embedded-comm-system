@@ -1,6 +1,7 @@
 #include "lcd.h"
 #include <stdio.h>
 #include "hardware/gpio.h"
+#include "hardware/pwm.h"
 
 // ---- Milestone 6.5: LCD module (HD44780, 4-bit) ----
 
@@ -62,4 +63,31 @@ void lcd_init(void) {
     lcd_writeCommand(0x28);             // 2-line, 5x8 font
     lcd_writeCommand(0x0F);             // display on, cursor + blink
     lcd_writeCommand(0x01); sleep_ms(2);// clear
+}
+
+// ---- Milestone 7.5: PWM contrast ----
+
+// Fast non-inverted PWM on GPIO0. wrap=31250, chan_lvl=469 gives 4kHz at ~1.5%
+// duty on a 125MHz clock. wrap needs 16 bits, so the params are uint16_t.
+void lcd_init_pwm(uint16_t wrap, uint16_t chan_lvl) {
+    gpio_set_function(LCD_CONTR, GPIO_FUNC_PWM);
+    uint slice = pwm_gpio_to_slice_num(LCD_CONTR);
+    uint chan  = pwm_gpio_to_channel(LCD_CONTR);
+    pwm_set_wrap(slice, wrap);
+    pwm_set_chan_level(slice, chan, chan_lvl);
+    pwm_set_enabled(slice, true);
+}
+
+void lcd_cycle_pwm(void) {
+    uint slice = pwm_gpio_to_slice_num(LCD_CONTR);
+    uint chan  = pwm_gpio_to_channel(LCD_CONTR);
+    uint16_t wrap = 31250;
+
+    for (uint16_t duty = 0; duty <= 100; duty += 5) {
+        uint16_t level = (wrap * duty) / 100;
+        pwm_set_chan_level(slice, chan, level);
+        printf("Duty cycle: %d%% | level: %d\n", duty, level);
+        sleep_ms(200);
+    }
+    pwm_set_chan_level(slice, chan, 469);   // back to ~1.5%
 }
