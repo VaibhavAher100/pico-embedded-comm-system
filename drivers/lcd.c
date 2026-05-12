@@ -99,3 +99,9 @@ void lcd_print(char *str) {
         str++;
     }
 }
+
+// ---- Milestone 6.7: position cursor by DDRAM address (Table 6.6) ----
+void lcd_locate(uint8_t row, uint8_t col) {
+    uint8_t address = (row == 0) ? (LCD_ROW1 + col) : (LCD_ROW2 + col);
+    lcd_writeCommand(0x80 | address);   // set DDRAM address, bit7 = 1
+}
