@@ -5,8 +5,7 @@
 int main() {
     stdio_init_all();
     lcd_init();
+    lcd_init_pwm(31250, 469);   // this panel needs PWM contrast from the start
 
-    // 6.5: cursor should blink. Backlight is on but contrast looks too faint
-    // on this panel - to be sorted out next session.
     while (true);
 }
