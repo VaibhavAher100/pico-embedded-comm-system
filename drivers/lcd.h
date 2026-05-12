@@ -24,6 +24,9 @@ void lcd_writeCommand(char wCommand);
 void lcd_writeData(char wData);
 void lcd_init(void);
 
+// ---- Milestone 6.6: output character ----
+void lcd_print(char *str);
+
 // ---- Milestone 7.5: PWM contrast ----
 void lcd_init_pwm(uint16_t wrap, uint16_t chan_lvl);
 void lcd_cycle_pwm(void);

@@ -91,3 +91,11 @@ void lcd_cycle_pwm(void) {
     }
     pwm_set_chan_level(slice, chan, 469);   // back to ~1.5%
 }
+
+// ---- Milestone 6.6: print a string (LCD uses ASCII) ----
+void lcd_print(char *str) {
+    while (*str) {
+        lcd_writeData(*str);
+        str++;
+    }
+}
