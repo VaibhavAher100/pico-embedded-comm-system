@@ -5,15 +5,14 @@
 int main() {
     stdio_init_all();
     encoder_init();
-    printf("8.2.4 button test. Press the button.\n");
+    printf("8.2.6 rotation test. Turn the encoder.\n");
 
-    uint32_t last = 0;
+    int last = 0;
     while (true) {
-        uint32_t c = encoder_get_button_count();
-        if (c != last) {          // bounce makes this jump by more than 1
-            printf("Button IRQ count: %lu\n", c);
-            last = c;
-        }
-        sleep_ms(50);
+        int c = encoder_get_count();
+        if (c > last)      printf("CW   count=%d\n", c);
+        else if (c < last) printf("CCW  count=%d\n", c);
+        last = c;
+        sleep_ms(20);
     }
 }
