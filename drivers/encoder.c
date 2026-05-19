@@ -1,10 +1,15 @@
 #include "encoder.h"
 #include "hardware/gpio.h"
 
-static volatile uint32_t button_count = 0;
+static volatile uint32_t last_irq_time  = 0;
+static volatile uint32_t button_count   = 0;
 
-// 8.2.4: count every button interrupt (bounce included, on purpose)
+// 8.2.5: reject edges that arrive within the debounce window
 void irq_handler_rotary(uint gpio, uint32_t events) {
+    uint32_t now = to_ms_since_boot(get_absolute_time());
+    if ((now - last_irq_time) < DEBOUNCE_MS) return;
+    last_irq_time = now;
+
     if (gpio == ENC_SW && (events & GPIO_IRQ_EDGE_FALL)) {
         button_count++;
     }
