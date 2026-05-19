@@ -1,21 +1,19 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
-#include "lcd.h"
+#include "encoder.h"
 
 int main() {
     stdio_init_all();
-    lcd_init();
-    lcd_init_pwm(31250, 469);
+    encoder_init();
+    printf("8.2.4 button test. Press the button.\n");
 
-    // 7.5: show the PWM contrast sweep, then settle to the two-line output
-    lcd_locate(0, 0);
-    lcd_print("PWM contrast");
-    lcd_cycle_pwm();
-
-    lcd_locate(0, 0);
-    lcd_print("microcontroller");
-    lcd_locate(1, 0);
-    lcd_print("Internship PEMSY");
-
-    while (true);
+    uint32_t last = 0;
+    while (true) {
+        uint32_t c = encoder_get_button_count();
+        if (c != last) {          // bounce makes this jump by more than 1
+            printf("Button IRQ count: %lu\n", c);
+            last = c;
+        }
+        sleep_ms(50);
+    }
 }
