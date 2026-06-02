@@ -2,6 +2,15 @@
 
 All notable changes per milestone. Versions follow the lab milestone numbers.
 
+## v0.9.0 - 2026-06-02
+- Encoder text input (A-Z, short/long press) and LED direction feedback (8.2.7)
+
+## v0.8.0 - 2026-05-19
+- Encoder rotation direction detection (8.2.6)
+
+## v0.7.0 - 2026-05-19
+- Encoder pushbutton with debounce (8.2.4/8.2.5)
+
 ## v0.6.0 - 2026-05-12
 - LCD PWM contrast control (milestone 7.5)
 
