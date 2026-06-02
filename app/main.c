@@ -24,18 +24,28 @@ int main() {
             led_off();
         }
 
-        // live letter being selected
-        char *buf = encoder_get_text();
-        char  cur = encoder_current_char();
-        char line[17];
-        int i = 0;
-        while (buf[i] && i < 15) { line[i] = buf[i]; i++; }
-        line[i++] = cur;
-        while (i < 16) line[i++] = ' ';
-        line[16] = '\0';
-        lcd_locate(0, 0); lcd_print("Enter text:     ");
-        lcd_locate(1, 0); lcd_print(line);
-
+        if (encoder_text_saved()) {
+            char *msg = encoder_get_text();
+            lcd_locate(0, 0); lcd_print("Saved:          ");
+            lcd_locate(1, 0);
+            char line[17];
+            int i = 0;
+            while (msg[i] && i < 16) { line[i] = msg[i]; i++; }
+            while (i < 16) line[i++] = ' ';
+            line[16] = '\0';
+            lcd_print(line);
+        } else {
+            char *buf = encoder_get_text();
+            char  cur = encoder_current_char();
+            char line[17];
+            int i = 0;
+            while (buf[i] && i < 15) { line[i] = buf[i]; i++; }
+            line[i++] = cur;
+            while (i < 16) line[i++] = ' ';
+            line[16] = '\0';
+            lcd_locate(0, 0); lcd_print("Enter text:     ");
+            lcd_locate(1, 0); lcd_print(line);
+        }
         sleep_ms(80);
     }
 }
