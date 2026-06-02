@@ -13,9 +13,9 @@ static volatile bool     rot_ccw        = false;
 
 static char text_buf[TEXT_BUF_SIZE] = {0};
 
-// current letter A-Z (negative char_index not handled yet)
 static char current_char(void) {
-    return 'A' + (char_index % 26);
+    int idx = ((char_index % 26) + 26) % 26;
+    return 'A' + idx;
 }
 
 void irq_handler_rotary(uint gpio, uint32_t events) {
@@ -72,7 +72,8 @@ char* encoder_get_text(void)   { return text_buf; }
 bool  encoder_text_saved(void) { return text_saved; }
 
 char encoder_current_char(void) {
-    return 'A' + (char_index % 26);
+    int idx = ((char_index % 26) + 26) % 26;
+    return 'A' + idx;
 }
 
 bool encoder_rotated_cw(void) {
