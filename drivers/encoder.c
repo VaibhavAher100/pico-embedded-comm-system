@@ -8,6 +8,8 @@ static volatile bool     btn_held       = false;
 static volatile int      char_index     = 0;
 static volatile int      text_pos       = 0;
 static volatile bool     text_saved     = false;
+static volatile bool     rot_cw         = false;
+static volatile bool     rot_ccw        = false;
 
 static char text_buf[TEXT_BUF_SIZE] = {0};
 
@@ -44,10 +46,15 @@ void irq_handler_rotary(uint gpio, uint32_t events) {
         }
     }
 
-    // 8.2.6: rotation steps the current letter
+    // 8.2.6: rotation sets a flag only; main() drives the LEDs
     if (gpio == ENC_A && (events & GPIO_IRQ_EDGE_FALL)) {
-        if (gpio_get(ENC_B)) char_index++;   // CW
-        else                 char_index--;   // CCW
+        if (gpio_get(ENC_B)) {
+            char_index++;
+            rot_cw = true;
+        } else {
+            char_index--;
+            rot_ccw = true;
+        }
     }
 }
 
@@ -66,4 +73,14 @@ bool  encoder_text_saved(void) { return text_saved; }
 
 char encoder_current_char(void) {
     return 'A' + (char_index % 26);
+}
+
+bool encoder_rotated_cw(void) {
+    if (rot_cw)  { rot_cw  = false; return true; }
+    return false;
+}
+
+bool encoder_rotated_ccw(void) {
+    if (rot_ccw) { rot_ccw = false; return true; }
+    return false;
 }

@@ -15,5 +15,7 @@ void     irq_handler_rotary(uint gpio, uint32_t events);
 char*    encoder_get_text(void);
 bool     encoder_text_saved(void);
 char     encoder_current_char(void);
+bool     encoder_rotated_cw(void);
+bool     encoder_rotated_ccw(void);
 
 #endif
