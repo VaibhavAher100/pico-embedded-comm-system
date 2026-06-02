@@ -3,20 +3,17 @@
 
 #include "pico/stdlib.h"
 
-// Pin assignments (Table 8.5)
-#define ENC_A   9    // rotary signal 1
-#define ENC_B   8    // rotary signal 2
-#define ENC_SW  10   // push button
+#define ENC_A          9
+#define ENC_B          8
+#define ENC_SW         10
 
-// Debounce window in ms (section 8.2.5)
-#define DEBOUNCE_MS  30
+#define LONG_PRESS_MS  1000
+#define TEXT_BUF_SIZE  17
 
-// ---- Milestone 8.2.4 / 8.2.5: pushbutton ----
 void     encoder_init(void);
 void     irq_handler_rotary(uint gpio, uint32_t events);
-uint32_t encoder_get_button_count(void);
-
-// ---- Milestone 8.2.6: rotation ----
-int      encoder_get_count(void);
+char*    encoder_get_text(void);
+bool     encoder_text_saved(void);
+char     encoder_current_char(void);
 
 #endif
