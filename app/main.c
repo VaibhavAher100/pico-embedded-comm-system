@@ -1,18 +1,41 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
+#include "led.h"
+#include "lcd.h"
 #include "encoder.h"
 
 int main() {
     stdio_init_all();
+    led_init();
+    lcd_init();
+    lcd_init_pwm(31250, 469);
     encoder_init();
-    printf("8.2.6 rotation test. Turn the encoder.\n");
 
-    int last = 0;
     while (true) {
-        int c = encoder_get_count();
-        if (c > last)      printf("CW   count=%d\n", c);
-        else if (c < last) printf("CCW  count=%d\n", c);
-        last = c;
-        sleep_ms(20);
+        // Direction feedback on the LEDs instead of the terminal
+        if (encoder_rotated_cw()) {
+            led_green(LED1);
+            sleep_ms(150);
+            led_off();
+        }
+        if (encoder_rotated_ccw()) {
+            led_green(LED3);
+            sleep_ms(150);
+            led_off();
+        }
+
+        // live letter being selected
+        char *buf = encoder_get_text();
+        char  cur = encoder_current_char();
+        char line[17];
+        int i = 0;
+        while (buf[i] && i < 15) { line[i] = buf[i]; i++; }
+        line[i++] = cur;
+        while (i < 16) line[i++] = ' ';
+        line[16] = '\0';
+        lcd_locate(0, 0); lcd_print("Enter text:     ");
+        lcd_locate(1, 0); lcd_print(line);
+
+        sleep_ms(80);
     }
 }
