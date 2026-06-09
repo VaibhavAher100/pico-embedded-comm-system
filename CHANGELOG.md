@@ -2,6 +2,9 @@
 
 All notable changes per milestone. Versions follow the lab milestone numbers.
 
+## v0.10.0 - 2026-06-09
+- Internal temperature sensor on ADC channel 4 (milestone 9.5)
+
 ## v0.9.0 - 2026-06-02
 - Encoder text input (A-Z, short/long press) and LED direction feedback (8.2.7)
 
