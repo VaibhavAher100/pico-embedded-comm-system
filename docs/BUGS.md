@@ -9,3 +9,7 @@
 | 006 | 6.5 | implicit declaration of printf | missing stdio.h in lcd.c | add the include |
 | 007 | 6.5 | undefined reference after CMake change | make did not re-run cmake | run cmake .. first |
 | 008 | 7.5 | wrong wrap, PWM misbehaves | uint8_t cannot hold 31250 | uint16_t (ADR-004) |
+
+## Notes
+- 9.5: the temperature is returned as an integer in hundredths of a degree
+  (value x100). Keeps two decimals on display without floats in main().
