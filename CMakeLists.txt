@@ -8,8 +8,9 @@ add_executable(pemsy
     drivers/led.c
     drivers/lcd.c
     drivers/encoder.c
+    drivers/adc_sensor.c
 )
 target_include_directories(pemsy PRIVATE app drivers)
 pico_enable_stdio_usb(pemsy 1)
 pico_add_extra_outputs(pemsy)
-target_link_libraries(pemsy pico_stdlib hardware_pwm hardware_irq)
+target_link_libraries(pemsy pico_stdlib hardware_pwm hardware_irq hardware_adc)
