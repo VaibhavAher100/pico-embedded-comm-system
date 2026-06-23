@@ -2,6 +2,12 @@
 
 All notable changes per milestone. Versions follow the lab milestone numbers.
 
+## Unreleased
+- SPI driver for RFM69W: init, register read/write (milestone 10.12)
+- Transceiver: init, send, receive over RFM69W via DIO0 interrupt (10.14)
+- Two-board bring-up: sender and receiver, message on LCD (10.15)
+- 10.16 (combined send/receive UI) pending - tag v0.11.0 once landed
+
 ## v0.10.0 - 2026-06-09
 - Internal temperature sensor on ADC channel 4 (milestone 9.5)
 
